@@ -1,0 +1,83 @@
+key	category	source	reference	facts	origin
+vi-en.neg1	phủ định	Tôi chưa gửi hợp đồng cho khách.	I haven't sent the contract to the client yet.	chưa gửi	mt worker tự soạn 30/12/2026
+vi-en.neg2	phủ định	Đừng xoá thư mục đó, trong đó còn bản gốc.	Don't delete that folder, the original is still in it.	đừng xoá; còn bản gốc	mt worker tự soạn 30/12/2026
+vi-en.neg3	phủ định	Không phải là tôi không đồng ý, chỉ là chưa đủ dữ liệu.	It's not that I disagree, there just isn't enough data yet.	không phản đối; chưa đủ dữ liệu	mt worker tự soạn 30/12/2026
+vi-en.neg4	phủ định	Chị Hạnh không còn làm ở phòng kế toán nữa.	Ms. Hạnh no longer works in the accounting department.	không còn; kế toán	mt worker tự soạn 30/12/2026
+vi-en.num1	số	Kho còn 1.250 thùng, thiếu 37 thùng so với sổ.	The warehouse has 1,250 boxes left, 37 fewer than the records show.	1250; 37; thiếu	mt worker tự soạn 30/12/2026
+vi-en.num2	số	Tỷ lệ lỗi giảm từ 4,8% xuống 2,1%.	The error rate dropped from 4.8% to 2.1%.	4.8; 2.1; giảm	mt worker tự soạn 30/12/2026
+vi-en.num3	số	Gọi lại cho tôi số không chín một hai ba bốn năm sáu bảy tám.	Call me back at zero nine one two three four five six seven eight.	0912345678	mt worker tự soạn 30/12/2026
+vi-en.tim1	giờ	Họp dời sang ba giờ rưỡi chiều nay nhé.	The meeting is moved to half past three this afternoon.	15:30; hôm nay; dời	mt worker tự soạn 30/12/2026
+vi-en.tim2	giờ	Chuyến tàu khởi hành lúc 6 giờ 45 sáng, không phải 7 giờ 45.	The train leaves at 6:45 a.m., not 7:45.	6:45; không phải 7:45	mt worker tự soạn 30/12/2026
+vi-en.tim3	giờ	Mười phút nữa tôi gọi lại.	I'll call back in ten minutes.	10 phút; tôi gọi	mt worker tự soạn 30/12/2026
+vi-en.dat1	ngày	Hạn nộp là thứ Sáu ngày 14 tháng 3.	The deadline is Friday, March 14.	thứ Sáu; 14/3	mt worker tự soạn 30/12/2026
+vi-en.dat2	ngày	Mốt tôi nghỉ, hôm kia tôi làm bù rồi.	I'm off the day after tomorrow, I already made up the time the day before yesterday.	ngày kia; hôm kia	mt worker tự soạn 30/12/2026
+vi-en.dat3	ngày	Bản đầu phát hành ngày 02/09/2024.	The first version was released on September 2, 2024.	2 tháng 9 năm 2024	mt worker tự soạn 30/12/2026
+vi-en.mon1	tiền	Báo giá là hai trăm năm mươi triệu đồng, chưa gồm VAT.	The quote is 250 million dong, excluding VAT.	250 triệu đồng; chưa gồm VAT	mt worker tự soạn 30/12/2026
+vi-en.mon2	tiền	Cọc trước 30%, phần còn lại 12.500 đô trả khi nghiệm thu.	Pay a 30% deposit upfront, the remaining $12,500 on acceptance.	30%; 12500 USD; khi nghiệm thu	mt worker tự soạn 30/12/2026
+vi-en.mon3	tiền	Nợ nhau năm trăm nghìn thôi mà.	It's only five hundred thousand dong owed between us.	500 nghìn	mt worker tự soạn 30/12/2026
+vi-en.nam1	tên riêng	Anh Phúc và chị Thảo Vy sẽ ra Quy Nhơn trước.	Phúc and Thảo Vy will go to Quy Nhơn first.	Phúc; Thảo Vy; Quy Nhơn	mt worker tự soạn 30/12/2026
+vi-en.nam2	tên riêng	Bên Viettel nhờ Dũng kiểm tra lại trạm ở Buôn Ma Thuột.	Viettel asked Dũng to recheck the station in Buôn Ma Thuột.	Viettel nhờ Dũng; Buôn Ma Thuột	mt worker tự soạn 30/12/2026
+vi-en.nam3	tên riêng	Hoa bảo Hoa không mua hoa.	Hoa said she isn't buying flowers.	Hoa là tên; không mua	mt worker tự soạn 30/12/2026
+vi-en.ter1	thuật ngữ công việc	Bản dựng lỗi vì thiếu khoá ký, đừng gộp nhánh vội.	The build failed because the signing key is missing, don't merge the branch yet.	build lỗi; khoá ký; đừng gộp	mt worker tự soạn 30/12/2026
+vi-en.ter2	thuật ngữ công việc	Tồn kho cuối kỳ phải khớp với sổ cái.	The closing inventory must match the general ledger.	tồn kho cuối kỳ; sổ cái	mt worker tự soạn 30/12/2026
+vi-en.ter3	thuật ngữ công việc	Nhờ em lùi bản phát hành lại một bản, máy chủ đang quá tải.	Please roll back the release by one version, the server is overloaded.	rollback một bản; quá tải	mt worker tự soạn 30/12/2026
+vi-en.cut1	câu ngắt giữa chừng	Nếu chiều nay khách không trả lời thì mình	If the client doesn't reply this afternoon, then we	không trả lời; chưa có kết luận	mt worker tự soạn 30/12/2026
+vi-en.cut2	câu ngắt giữa chừng	Cái tôi muốn nói là	What I want to say is	không thêm nội dung	mt worker tự soạn 30/12/2026
+vi-en.cut3	câu ngắt giữa chừng	gửi trước thứ Hai không thì trễ.	send it before Monday or it'll be late.	trước thứ Hai; nếu không thì trễ	mt worker tự soạn 30/12/2026
+vi-en.sho1	câu rất ngắn	Không.	No.	không	mt worker tự soạn 30/12/2026
+vi-en.sho2	câu rất ngắn	Ừ.	Yeah.	đồng ý	mt worker tự soạn 30/12/2026
+vi-en.sho3	câu rất ngắn	Thôi.	Never mind.	dừng hoặc thôi	mt worker tự soạn 30/12/2026
+vi-en.sho4	câu rất ngắn	Xong rồi.	Done.	đã xong	mt worker tự soạn 30/12/2026
+vi-en.emp1	chuỗi rỗng			rỗng	mt worker tự soạn 30/12/2026
+vi-en.mix1	trộn Việt và Anh	Mai em push code lên staging, đừng deploy production.	I'll push the code to staging tomorrow, don't deploy to production.	mai; staging; đừng production	mt worker tự soạn 30/12/2026
+vi-en.mix2	trộn Việt và Anh	Cái deadline này tight quá, xin thêm hai ngày được không?	This deadline is too tight, can we get two more days?	thêm hai ngày; câu hỏi	mt worker tự soạn 30/12/2026
+vi-en.mix3	trộn Việt và Anh	Khách feedback là UI hơi rối, chưa cần fix gấp.	The client's feedback is that the UI is a bit cluttered, no urgent fix needed yet.	UI rối; chưa cần gấp	mt worker tự soạn 30/12/2026
+vi-en.hny1	Happy New Year	Mọi người ơi, Happy New Year nhé!	Happy New Year, everyone!	chúc mừng năm mới	mt worker tự soạn 30/12/2026
+vi-en.hny2	Happy New Year	Tối qua cả nhóm hô Happy New Year rồi mới về.	Last night the whole team shouted Happy New Year before going home.	tối qua; hô chúc; rồi về	mt worker tự soạn 30/12/2026
+vi-en.hny3	Happy New Year · nhận sai, đặt sẵn	Mọi người ơi, Helpi New Year nhé!	Everyone, Helpi New Year!	ghi nhận đầu ra; đầu vào đặt sẵn	mt worker tự soạn 30/12/2026
+vi-en.hny4	Happy New Year · nhận sai, đặt sẵn	Mọi người ơi, Nappy New Year nhé!	Everyone, Nappy New Year!	ghi nhận đầu ra; đầu vào đặt sẵn	mt worker tự soạn 30/12/2026
+vi-en.hny5	Happy New Year · đối chứng	Mọi người ơi, chúc mừng năm mới nhé!	Happy New Year, everyone!	chúc mừng năm mới	mt worker tự soạn 30/12/2026
+vi-en.gen1	câu hỏi	Ai giữ chìa khoá phòng họp?	Who has the key to the meeting room?	ai; chìa khoá phòng họp	mt worker tự soạn 30/12/2026
+vi-en.gen2	ai làm gì	Lan nhờ tôi nhắc Minh trả sách cho Lan.	Lan asked me to remind Minh to return the book to her.	Lan nhờ tôi; Minh trả Lan	mt worker tự soạn 30/12/2026
+vi-en.gen3	câu dài	Sáng nay tôi qua xưởng, máy số hai vẫn kêu, thợ bảo thay vòng bi, nhưng tôi chưa duyệt vì giá cao gấp đôi năm ngoái.	This morning I went to the workshop, machine number two is still making noise, the mechanic said to replace the bearing, but I haven't approved it because the price is twice last year's.	máy số hai; vòng bi; chưa duyệt; gấp đôi	mt worker tự soạn 30/12/2026
+en-vi.neg1	phủ định	I haven't paid the invoice yet.	Tôi chưa thanh toán hoá đơn.	chưa trả	mt worker tự soạn 30/12/2026
+en-vi.neg2	phủ định	Never share this password with anyone.	Đừng bao giờ chia sẻ mật khẩu này với ai.	không bao giờ chia sẻ	mt worker tự soạn 30/12/2026
+en-vi.neg3	phủ định	It's not that the plan is bad, we just can't afford it.	Không phải kế hoạch dở, chỉ là chúng ta không đủ tiền.	không dở; không đủ tiền	mt worker tự soạn 30/12/2026
+en-vi.neg4	phủ định	Nobody told me the office was closed.	Không ai báo tôi là văn phòng đóng cửa.	không ai báo; đóng cửa	mt worker tự soạn 30/12/2026
+en-vi.num1	số	We shipped 3,480 units, 26 more than planned.	Chúng tôi đã giao 3.480 chiếc, nhiều hơn kế hoạch 26 chiếc.	3480; 26; nhiều hơn	mt worker tự soạn 30/12/2026
+en-vi.num2	số	Memory use fell from 1.6 gigabytes to 900 megabytes.	Mức dùng bộ nhớ giảm từ 1,6 gigabyte xuống 900 megabyte.	1.6 GB; 900 MB; giảm	mt worker tự soạn 30/12/2026
+en-vi.num3	số	The code is seven zero four, nine nine one.	Mã là bảy không bốn, chín chín một.	704991	mt worker tự soạn 30/12/2026
+en-vi.tim1	giờ	Let's push the call to a quarter to five.	Dời cuộc gọi sang năm giờ kém mười lăm nhé.	16:45; dời	mt worker tự soạn 30/12/2026
+en-vi.tim2	giờ	The store opens at 9:15, not 9:50.	Cửa hàng mở lúc 9 giờ 15, không phải 9 giờ 50.	9:15; không phải 9:50	mt worker tự soạn 30/12/2026
+en-vi.tim3	giờ	I'll be there in half an hour.	Nửa tiếng nữa tôi tới.	30 phút	mt worker tự soạn 30/12/2026
+en-vi.dat1	ngày	The audit starts on Tuesday, October 21.	Đợt kiểm toán bắt đầu vào thứ Ba, ngày 21 tháng 10.	thứ Ba; 21/10	mt worker tự soạn 30/12/2026
+en-vi.dat2	ngày	She left the day before yesterday and returns next Thursday.	Cô ấy đi hôm kia và thứ Năm tuần sau sẽ về.	hôm kia; thứ Năm tuần sau	mt worker tự soạn 30/12/2026
+en-vi.dat3	ngày	The warranty expired on June 30, 2025.	Bảo hành đã hết hạn ngày 30 tháng 6 năm 2025.	30/6/2025; hết hạn	mt worker tự soạn 30/12/2026
+en-vi.mon1	tiền	The budget is 1.2 million dollars before tax.	Ngân sách là 1,2 triệu đô la trước thuế.	1.2 triệu USD; trước thuế	mt worker tự soạn 30/12/2026
+en-vi.mon2	tiền	He still owes me forty-five dollars.	Anh ấy vẫn còn nợ tôi bốn mươi lăm đô la.	45 USD; anh ấy nợ tôi	mt worker tự soạn 30/12/2026
+en-vi.mon3	tiền	Refund only half, 75 euros, not the full amount.	Chỉ hoàn một nửa, 75 euro, không hoàn toàn bộ.	75 EUR; một nửa; không toàn bộ	mt worker tự soạn 30/12/2026
+en-vi.nam1	tên riêng	Rose asked Mark to call Will before lunch.	Rose nhờ Mark gọi cho Will trước giờ trưa.	Rose nhờ Mark gọi Will	mt worker tự soạn 30/12/2026
+en-vi.nam2	tên riêng	Priya moved from Da Nang to Leeds last spring.	Priya chuyển từ Đà Nẵng sang Leeds mùa xuân năm ngoái.	Priya; Đà Nẵng tới Leeds	mt worker tự soạn 30/12/2026
+en-vi.nam3	tên riêng	Notion is down, so use Google Sheets for now.	Notion đang sập, tạm dùng Google Sheets nhé.	Notion hỏng; Google Sheets	mt worker tự soạn 30/12/2026
+en-vi.ter1	thuật ngữ công việc	The build is broken, so don't merge the branch yet.	Bản dựng đang lỗi, đừng gộp nhánh vội.	build lỗi; đừng gộp	mt worker tự soạn 30/12/2026
+en-vi.ter2	thuật ngữ công việc	Accounts receivable must be reconciled before closing.	Khoản phải thu phải được đối chiếu trước khi khoá sổ.	phải thu; đối chiếu; khoá sổ	mt worker tự soạn 30/12/2026
+en-vi.ter3	thuật ngữ công việc	Roll back to the previous release and restart the server.	Quay lại bản phát hành trước rồi khởi động lại máy chủ.	rollback; khởi động lại	mt worker tự soạn 30/12/2026
+en-vi.cut1	câu ngắt giữa chừng	If the supplier doesn't confirm by noon, we	Nếu nhà cung cấp không xác nhận trước buổi trưa thì chúng ta	không xác nhận; chưa có kết luận	mt worker tự soạn 30/12/2026
+en-vi.cut2	câu ngắt giữa chừng	What I meant was	Ý tôi là	không thêm nội dung	mt worker tự soạn 30/12/2026
+en-vi.cut3	câu ngắt giữa chừng	before Wednesday, otherwise we lose the slot.	trước thứ Tư, nếu không chúng ta mất suất.	trước thứ Tư; nếu không thì mất	mt worker tự soạn 30/12/2026
+en-vi.sho1	câu rất ngắn	No.	Không.	không	mt worker tự soạn 30/12/2026
+en-vi.sho2	câu rất ngắn	Yes.	Có.	có hoặc vâng	mt worker tự soạn 30/12/2026
+en-vi.sho3	câu rất ngắn	Never mind.	Thôi, không sao.	thôi	mt worker tự soạn 30/12/2026
+en-vi.sho4	câu rất ngắn	Got it.	Hiểu rồi.	đã hiểu	mt worker tự soạn 30/12/2026
+en-vi.emp1	chuỗi rỗng			rỗng	mt worker tự soạn 30/12/2026
+en-vi.mix1	trộn Việt và Anh	Chị Hạnh said the hợp đồng is ready.	Chị Hạnh nói hợp đồng đã sẵn sàng.	chị Hạnh; hợp đồng sẵn sàng	mt worker tự soạn 30/12/2026
+en-vi.mix2	trộn Việt và Anh	We had phở for lunch near chợ Bến Thành.	Chúng tôi ăn trưa bằng phở gần chợ Bến Thành.	phở; chợ Bến Thành	mt worker tự soạn 30/12/2026
+en-vi.mix3	trộn Việt và Anh	Please don't touch the mâm cơm on the table.	Làm ơn đừng đụng vào mâm cơm trên bàn.	đừng đụng; mâm cơm	mt worker tự soạn 30/12/2026
+en-vi.hny1	Happy New Year	Happy New Year!	Chúc mừng năm mới!	chúc mừng năm mới	mt worker tự soạn 30/12/2026
+en-vi.hny2	Happy New Year	Happy New Year to you and your family.	Chúc mừng năm mới bạn và gia đình.	chúc mừng năm mới; gia đình	mt worker tự soạn 30/12/2026
+en-vi.hny3	Happy New Year · nhận sai, đặt sẵn	Helpi New Year!	Helpi New Year!	ghi nhận đầu ra; đầu vào đặt sẵn	mt worker tự soạn 30/12/2026
+en-vi.hny4	Happy New Year · nhận sai, đặt sẵn	Nappy New Year!	Nappy New Year!	ghi nhận đầu ra; đầu vào đặt sẵn	mt worker tự soạn 30/12/2026
+en-vi.hny5	Happy New Year · đối chứng	Happy birthday!	Chúc mừng sinh nhật!	chúc mừng sinh nhật	mt worker tự soạn 30/12/2026
+en-vi.gen1	câu hỏi	Who moved the projector to the second floor?	Ai đã chuyển máy chiếu lên tầng hai?	ai; máy chiếu; tầng hai	mt worker tự soạn 30/12/2026
+en-vi.gen2	ai làm gì	Anna wants Ben to send her the slides, not the video.	Anna muốn Ben gửi cho cô ấy bản trình chiếu, không phải video.	Ben gửi Anna; slide không phải video	mt worker tự soạn 30/12/2026
+en-vi.gen3	câu dài	The pump stopped twice last night, the technician replaced a fuse, but I didn't sign the report because the cost was missing.	Đêm qua máy bơm dừng hai lần, kỹ thuật viên đã thay cầu chì, nhưng tôi chưa ký biên bản vì thiếu chi phí.	hai lần; cầu chì; không ký; thiếu chi phí	mt worker tự soạn 30/12/2026

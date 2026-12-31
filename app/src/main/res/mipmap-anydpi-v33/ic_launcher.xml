@@ -1,0 +1,5 @@
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@drawable/pebble_background"/>
+    <foreground android:drawable="@drawable/pebble_foreground"/>
+    <monochrome android:drawable="@drawable/pebble_monochrome"/>
+</adaptive-icon>

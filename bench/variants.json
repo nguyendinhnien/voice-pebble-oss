@@ -1,0 +1,32 @@
+{
+  "comment": "One APK for each entry. Package, label and contents come from here and nowhere else. sealed = SHA256 of files.sha256 in that model folder, null = not decided, and then nothing real can be packaged.",
+  "base": "vn.voicepebble.bench.v02b2",
+  "variants": [
+    {
+      "id": "fake", "label": "VP Bench giả", "engine": "fake", "required": true, "ci": false,
+      "models": {}, "notices": []
+    },
+    {
+      "id": "a", "label": "VP Bench A 02", "engine": "marian", "required": true, "ci": true,
+      "build": "mt/build-marian.sh",
+      "library": "mt/prepared/marian/jniLibs/arm64-v8a/libvpmt.so",
+      "models": {
+        "vi-en": { "name": "Mozilla vi-en tiny int8, spring-2024", "folder": "mt/prepared/marian/assets/mt/vi-en",
+          "sealed": "ebb65e0f8f1c3d934dbbc85f7a371b21d5ecac0997d6ee6b33cfdd4c11274512" },
+        "en-vi": { "name": "Mozilla en-vi base-memory int8, test_prompsit", "folder": "mt/prepared/marian/assets/mt/en-vi",
+          "sealed": "c4548f31138b64d4d161a91ae1d34405dd0447ee99237b2d69f69de5dd09d8d0" }
+      },
+      "notices": ["mt/notices/marian/MT-NOTICE.txt"]
+    },
+    {
+      "id": "b", "label": "VP Bench B", "engine": "ct2", "required": false, "ci": false,
+      "build": "mt/build-ct2.sh",
+      "library": "mt/prepared/ct2/jniLibs/arm64-v8a/libvpmt.so",
+      "models": {
+        "vi-en": { "name": null, "folder": "mt/prepared/ct2/assets/mt/vi-en", "sealed": null },
+        "en-vi": { "name": null, "folder": "mt/prepared/ct2/assets/mt/en-vi", "sealed": null }
+      },
+      "notices": ["mt/notices/ct2/MT-NOTICE.txt"]
+    }
+  ]
+}

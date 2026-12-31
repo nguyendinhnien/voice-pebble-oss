@@ -1,0 +1,8 @@
+# Tệp nguồn bị xoá sau khi áp bản vá: có mã chép từ trang chia sẻ mã, hoặc chỉ để kéo theo các tệp đó. Xem docs/v0.2/models/PACKAGE.md
+marian/src/3rd_party/any_type.h
+marian/src/3rd_party/simd_utils/simd_utils.h
+marian/src/3rd_party/simd_utils/simd_utils_sse_double.h
+marian/src/3rd_party/simd_utils/simd_utils_sse_float.h
+marian/src/3rd_party/simd_utils/simd_utils_sse_int32.h
+marian/src/3rd_party/simd_utils/simd_utils_avx_float.h
+marian/src/tensors/cpu/expression_graph_packable.h

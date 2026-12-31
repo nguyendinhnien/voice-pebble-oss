@@ -1,0 +1,26 @@
+Voice Pebble v0.1.0 — offline Vietnamese recognition
+
+TinyASR by dkaraush and contributors, unmodified Rust engine (C API v10).
+https://github.com/dkaraush/tinyasr/tree/c2e03f26442ab2e4b9e14c3919a85eede2f86d84
+Apache License 2.0 — licenses/TinyASR-Apache-2.0.txt
+
+TelegramMessenger/TinyASR, Vietnamese INT4 model including its embedded token
+pieces (models/vi.tzf.gz) and the packaged detector (models/silero_vad.onnx.gz).
+https://huggingface.co/TelegramMessenger/TinyASR/tree/0b8ad96c026b90e3d47e20fa2b3d7b0c87a68239
+Apache License 2.0 — licenses/Model-Apache-2.0.txt
+Upstream credits ESPnet YODAS v3 (CC BY 3.0), https://huggingface.co/datasets/espnet/yodas3
+for training data. No training corpus is distributed.
+
+Silero VAD, Copyright (c) 2020-present Silero Team
+https://github.com/snakers4/silero-vad/tree/446da2ad95fc90d67a3b12e12ea3f5410b9b3ec4
+MIT — licenses/Silero-MIT.txt
+
+Rust core and alloc, Copyright (c) The Rust Project Contributors
+https://github.com/rust-lang/rust/tree/4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25/library
+MIT — licenses/Rust-MIT.txt
+compiler-builtins (including compiler runtime intrinsics)
+MIT and Apache-2.0 with LLVM exception — licenses/Rust-compiler-builtins.txt
+
+Android NDK r28c, JNI and startup objects, The Android Open Source Project
+See licenses/Android-sysroot.txt (full sysroot notices, including components
+that may not be linked). Android platform libc and libm are provided by the OS.

@@ -1,0 +1,52 @@
+diff -ru a/marian/src/tensors/cpu/ruy_interface.h b/marian/src/tensors/cpu/ruy_interface.h
+--- a/marian/src/tensors/cpu/ruy_interface.h
++++ b/marian/src/tensors/cpu/ruy_interface.h
+@@ -167,6 +167,25 @@
+   }
+ }
+ 
++#else
++
++/*
++ * Portable path with the same arithmetic as the NEON path above: round half to even, then
++ * saturate to int8. Lets an x86 host evaluate exactly the quantization that ARM runs.
++ */
++inline void quantize(const float *input, int8_t *output, float scale, Index rows, Index width) {
++  for(Index i = 0; i < rows * width; ++i) {
++    float value = std::nearbyint(input[i] * scale);
++    output[i] = static_cast<int8_t>(std::min(127.f, std::max(-128.f, value)));
++  }
++}
++
++inline void transpose(const int8_t *input, Index rows, Index cols, int8_t *output) {
++  for(Index i = 0; i < rows; ++i)
++    for(Index j = 0; j < cols; ++j)
++      output[j * rows + i] = input[i * cols + j];
++}
++
+ #endif
+ 
+ /*
+@@ -225,6 +244,7 @@
+       ruy::Mul(lhs, rhs, mul_params, &context, &dst);
+ 
+       // Unquantise:
++#if RUY_PLATFORM_NEON
+       float32x4_t multiplier = vdupq_n_f32(unquant_multiplier);
+ 
+       if (!bias) {
+@@ -243,6 +263,14 @@
+           }
+         }
+       }
++#else
++      for (Index i = 0; i < rows_A; i++) {
++        for (Index j = 0; j < cols_B; j++) {
++          float value = static_cast<float>(dest_ptr[i*cols_B + j]) * unquant_multiplier;
++          output[i*cols_B + j] = bias ? value + bias[j] : value;
++        }
++      }
++#endif
+     }
+ 
+   static float MaxAbsolute(const float *begin, const float *end) {

@@ -1,0 +1,50 @@
+diff -ru a/marian/src/3rd_party/pathie-cpp/src/path.cpp b/marian/src/3rd_party/pathie-cpp/src/path.cpp
+--- a/marian/src/3rd_party/pathie-cpp/src/path.cpp
++++ b/marian/src/3rd_party/pathie-cpp/src/path.cpp
+@@ -3172,7 +3172,11 @@
+ ///
+ std::vector<Path> Path::glob(const std::string& pattern, int flags /* = 0 */)
+ {
+-#if defined(_PATHIE_UNIX)
++#if defined(__ANDROID__) && __ANDROID_API__ < 28
++  // Android: glob() needs API 28. Marian inference never calls this.
++  (void)pattern;
++  throw(GlobError(GLOB_ABORTED));
++#elif defined(_PATHIE_UNIX)
+   std::string nstr = utf8_to_filename(pattern);
+   glob_t globinfo;
+   int result = ::glob(nstr.c_str(), flags, NULL, &globinfo);
+diff -ru a/marian/src/3rd_party/pathie-cpp/src/pathie.cpp b/marian/src/3rd_party/pathie-cpp/src/pathie.cpp
+--- a/marian/src/3rd_party/pathie-cpp/src/pathie.cpp
++++ b/marian/src/3rd_party/pathie-cpp/src/pathie.cpp
+@@ -82,8 +82,10 @@
+ #include <cstring>
+ #include <cstdlib>
+ #include <errno.h>
++#if !defined(PATHIE_ASSUME_UTF8_ON_UNIX)
+ #include <iconv.h>
+ #include <langinfo.h>
++#endif
+ #include <sys/param.h> // defines "BSD" macro on BSD systems
+ 
+ /* iconv() function family is available on every POSIX-conformant
+@@ -111,6 +113,11 @@
+  */
+ std::string Pathie::convert_encodings(const char* from_encoding, const char* to_encoding, const std::string& string)
+ {
++#if defined(PATHIE_ASSUME_UTF8_ON_UNIX)
++  // Android: iconv() needs API 28. Every caller passes UTF-8 on both sides here.
++  (void)from_encoding; (void)to_encoding;
++  return string;
++#else
+   size_t input_length = string.length();
+ 
+   // We need a C string working copy that isn’t const
+@@ -173,6 +180,7 @@
+   free(outbuf);
+ 
+   return result;
++#endif
+ }
+ 
+ /**

@@ -1,0 +1,3 @@
+# direction	url	sha256	source_prefix
+vi-en	https://object.pouta.csc.fi/Tatoeba-MT-models/vie-eng/opus%2Bbt-2021-04-30.zip	f36ac164291f71160156e8776b347decac00df30a685be8080770f41b52fff54	-
+en-vi	https://object.pouta.csc.fi/Tatoeba-MT-models/eng-vie/opus%2Bbt-2021-04-10.zip	3003051ca741f4e39c2cc7a3af1482618db940b3378a980ea052b18cf1515fed	>>vie<<

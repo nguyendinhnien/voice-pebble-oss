@@ -1,0 +1,6 @@
+/.gradle/
+/.kotlin/
+/.work/
+/app/stage/
+build/
+__pycache__/

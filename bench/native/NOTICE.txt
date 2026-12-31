@@ -1,0 +1,30 @@
+Voice Pebble v0.2 measuring app, recognition part. Third-party notices.
+License texts lie next to this file.
+
+TinyASR by dkaraush and contributors, unmodified Rust engine (C API v10).
+https://github.com/dkaraush/tinyasr/tree/c2e03f26442ab2e4b9e14c3919a85eede2f86d84
+Apache License 2.0, TinyASR-Apache-2.0.txt
+
+TelegramMessenger/TinyASR models, unmodified: Vietnamese (models/vi.tzf.gz), English with
+Russian and Ukrainian (models/en-ru-uk.tzf.gz) and the voice detector (models/silero_vad.onnx.gz).
+https://huggingface.co/TelegramMessenger/TinyASR/tree/0b8ad96c026b90e3d47e20fa2b3d7b0c87a68239
+Apache License 2.0, Model-Apache-2.0.txt
+Upstream credits ESPnet YODAS v3 (CC BY 3.0) for training data. No training corpus is distributed.
+
+Silero VAD, Copyright (c) 2020-present Silero Team
+https://github.com/snakers4/silero-vad/tree/446da2ad95fc90d67a3b12e12ea3f5410b9b3ec4
+MIT, Silero-MIT.txt
+
+Rust core and alloc, Copyright (c) The Rust Project Contributors
+MIT, Rust-MIT.txt
+compiler-builtins: MIT and Apache-2.0 with LLVM exception, Rust-compiler-builtins.txt
+
+Android NDK r28c, JNI and startup objects, The Android Open Source Project
+Android-sysroot.txt
+
+Kotlin standard library 2.1.20, JetBrains s.r.o. and contributors
+https://github.com/JetBrains/kotlin, Apache License 2.0, same text as TinyASR-Apache-2.0.txt
+JetBrains Java annotations 13.0, JetBrains s.r.o.
+https://github.com/JetBrains/java-annotations, Apache License 2.0, same text
+
+Recordings: Audio.txt. Translation engine and models: MT-NOTICE.txt.

@@ -1,0 +1,47 @@
+--- /dev/null
++++ b/marian/src/common/any_value.h
+@@ -0,0 +1,30 @@
++#pragma once
++
++// Written for Voice Pebble. Replaces 3rd_party/any_type.h, which is based on two web posts: one is
++// CC BY-SA, and no licence was found for the other. This gives std::any the value.as<T>() syntax that FastOpt
++// and CLIWrapper use.
++
++#include <any>
++#include <type_traits>
++#include <utility>
++
++namespace marian {
++
++class any_type {
++public:
++  any_type() = default;
++
++  template <typename T, typename = std::enable_if_t<!std::is_same<std::decay_t<T>, any_type>::value>>
++  any_type(T&& value) : value_(std::forward<T>(value)) {}
++
++  // Throws std::bad_any_cast if the stored type is not exactly T.
++  template <typename T>
++  T& as() { return std::any_cast<T&>(value_); }
++  template <typename T>
++  const T& as() const { return std::any_cast<const T&>(value_); }
++
++private:
++  std::any value_;
++};
++
++}  // namespace marian
+--- a/marian/src/common/fastopt.h
++++ b/marian/src/common/fastopt.h
+@@ -3,3 +3,3 @@
+ #include "common/definitions.h"
+-#include "3rd_party/any_type.h"
++#include "common/any_value.h"
+ #include "3rd_party/phf/phf.h"
+--- a/marian/src/common/cli_wrapper.h
++++ b/marian/src/common/cli_wrapper.h
+@@ -3,3 +3,3 @@
+ #include "3rd_party/CLI/CLI.hpp"
+-#include "3rd_party/any_type.h"
++#include "common/any_value.h"
+ #include "3rd_party/yaml-cpp/yaml.h"

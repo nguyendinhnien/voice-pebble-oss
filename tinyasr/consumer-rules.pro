@@ -1,0 +1,1 @@
+-keep class vn.voicepebble.tinyasr.TinyAsr { native <methods>; }

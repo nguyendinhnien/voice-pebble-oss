@@ -1,0 +1,4 @@
+{
+  global: Java_vn_voicepebble_mt_*;
+  local: *;
+};

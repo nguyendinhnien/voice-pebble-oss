@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- No permission at all: no microphone, no network. bench/check_apk.py checks that on the packaged file. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="false"
+        android:icon="@drawable/icon"
+        android:label="${label}"
+        android:theme="@style/Bench"
+        android:usesCleartextTraffic="false">
+        <profileable android:shell="true" />
+        <activity
+            android:name="vn.voicepebble.bench.MainActivity"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|uiMode"
+            android:exported="true"
+            android:screenOrientation="portrait">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <!-- Each run gets a new process, so that a cold start is cold and memory is that of one run. -->
+        <activity
+            android:name="vn.voicepebble.bench.TrialActivity"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|uiMode"
+            android:exported="false"
+            android:process=":trial"
+            android:screenOrientation="portrait" />
+        <!-- Not in the process of the runs: it ends itself late, and the first run opens at once. -->
+        <activity
+            android:name="vn.voicepebble.bench.CheckActivity"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|uiMode"
+            android:exported="false"
+            android:process=":check"
+            android:screenOrientation="portrait" />
+    </application>
+</manifest>

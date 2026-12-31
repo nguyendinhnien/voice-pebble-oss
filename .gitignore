@@ -1,0 +1,31 @@
+.local/
+.gradle/
+.kotlin/
+.idea/
+**/build/
+local.properties
+*.jks
+*.keystore
+*.apk
+*.aab
+*.iml
+**/.cxx/
+**/.externalNativeBuild/
+# Local Gradle bootstrap only. Use Gradle 8.11.1 for this source snapshot.
+/gradle/wrapper/
+/gradlew
+/gradlew.bat
+# Collected by live/stage.py for one APK.
+/app/stage/
+/live/__pycache__/
+
+.env
+.env.*
+*.pem
+*.p12
+*.key
+*.log
+*.db
+*.sqlite*
+**/__pycache__/
+.DS_Store

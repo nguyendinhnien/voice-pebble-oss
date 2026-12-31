@@ -1,0 +1,96 @@
+# One run for this branch, number 2 of this workflow. Number 1 was bench-01. Another push gets number 3 and builds nothing, and
+# so does a rerun.
+# The tests come first: if one fails, nothing is built and there is no APK. The long steps end by a minute of the job, see
+# bench/deadline.sh, so that the logs are uploaded in any case before the job limit of 60 minutes.
+name: Voice Pebble 0.2 measuring APK
+on:
+  push:
+    branches:
+      - ci/voice-pebble-v02-bench-02
+
+permissions:
+  contents: read
+
+concurrency:
+  group: voice-pebble-v02-bench
+  cancel-in-progress: false
+
+jobs:
+  bench:
+    if: >-
+      github.repository == 'REPLACE_WITH_YOUR_FORK/voice-pebble' &&
+      github.event.repository.private &&
+      github.ref == 'refs/heads/ci/voice-pebble-v02-bench-02' &&
+      github.event.created && !github.event.deleted &&
+      github.run_number == 2 && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Note when the job began
+        run: echo "BEGAN=$(date +%s)" >> "$GITHUB_ENV"
+      - name: Check out the exact commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        timeout-minutes: 1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Install the pinned tools
+        timeout-minutes: 8
+        run: bash bench/ci.sh setup
+      - name: Check models, recordings, sentences and sources
+        timeout-minutes: 5
+        run: bash bench/ci.sh inputs
+      - name: Host tests
+        id: tests
+        timeout-minutes: 14
+        run: bash bench/deadline.sh 26 bash bench/ci.sh tests
+      - name: Compile and link for arm64
+        timeout-minutes: 40
+        run: bash bench/deadline.sh 44 bash bench/ci.sh native
+      - name: Load the recognizer from the files to package
+        timeout-minutes: 5
+        run: bash bench/deadline.sh 48 bash bench/ci.sh hear
+      - name: Package
+        id: package
+        timeout-minutes: 10
+        run: bash bench/deadline.sh 54 bash bench/ci.sh package
+      - name: Upload the APK before looking for faults
+        id: apk
+        if: always() && steps.tests.outcome == 'success' && steps.package.outcome != 'skipped'
+        timeout-minutes: 2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: voice-pebble-v02-bench-02-apk-${{ github.sha }}
+          path: ${{ runner.temp }}/bench/delivery
+          if-no-files-found: warn
+          retention-days: 1
+          compression-level: 0
+      - name: Check the APK
+        if: always() && steps.package.outcome == 'success'
+        timeout-minutes: 2
+        run: bash bench/deadline.sh 57 bash bench/ci.sh check
+      - name: Collect logs, results and symbols
+        if: always()
+        timeout-minutes: 1
+        run: bash bench/ci.sh collect
+      - name: Upload the evidence, also after a failure
+        id: evidence
+        if: always()
+        timeout-minutes: 1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: voice-pebble-v02-bench-02-evidence-${{ github.sha }}
+          path: ${{ runner.temp }}/bench/evidence
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 6
+          include-hidden-files: true
+      - name: Record the artifact IDs
+        if: always()
+        env:
+          APK: ${{ steps.apk.outputs.artifact-id }} ${{ steps.apk.outputs.artifact-digest }}
+          EVIDENCE: ${{ steps.evidence.outputs.artifact-id }} ${{ steps.evidence.outputs.artifact-digest }}
+        run: printf 'APK artifact %s\nEvidence artifact %s\n' "$APK" "$EVIDENCE" >> "$GITHUB_STEP_SUMMARY"

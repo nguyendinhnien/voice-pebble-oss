@@ -1,0 +1,4 @@
+# Downloads, engines, audio and model outputs are untrusted or generated. Never commit.
+.work/
+prepared/
+__pycache__/

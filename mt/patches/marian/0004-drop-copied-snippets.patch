@@ -1,0 +1,158 @@
+--- a/marian/src/tensors/cpu/tensor_operators.cpp
++++ b/marian/src/tensors/cpu/tensor_operators.cpp
+@@ -291,2 +291,3 @@
+ 
++#if 0  // Voice Pebble: copied from a Stack Overflow answer (CC BY-SA)
+ inline void transpose4x4_SSE(const float* A,
+@@ -333,2 +334,19 @@
+ }
++#endif
++
++// Written for Voice Pebble. Transposes a row-major matrix tile by tile, so that both the source rows
++// and the target rows of one tile stay in the cache.
++void Transpose10(Tensor out, const Tensor in) {
++  const float* source = in->data();
++  float* target = out->data();
++  const size_t cols = in->shape()[-1];
++  const size_t rows = in->shape().elements() / cols;
++  constexpr size_t tile = 16;
++
++  for(size_t top = 0; top < rows; top += tile)
++    for(size_t left = 0; left < cols; left += tile)
++      for(size_t col = left; col < std::min(left + tile, cols); ++col)
++        for(size_t row = top; row < std::min(top + tile, rows); ++row)
++          target[col * rows + row] = source[row * cols + col];
++}
+ 
+--- a/marian/src/functional/operators.h
++++ b/marian/src/functional/operators.h
+@@ -218,3 +218,5 @@
+ #pragma GCC diagnostic ignored "-Wstrict-aliasing"
+-#include "3rd_party/simd_utils/simd_utils.h"
++// Voice Pebble: only exp, log, sin and cos are needed, so the rest of simd_utils stays out.
++#include "3rd_party/simd_utils/simd_utils_constants.h"
++#include "3rd_party/simd_utils/neon_mathfun.h"
+ #pragma GCC diagnostic pop
+--- a/marian/src/3rd_party/simd_utils/sse2neon.h
++++ b/marian/src/3rd_party/simd_utils/sse2neon.h
+@@ -676,2 +676,3 @@
+ 
++#if 0  // Voice Pebble: unused; refers to Linux kernel code
+ #if defined(__ARM_FEATURE_CRYPTO)
+@@ -790,2 +791,3 @@
+ #endif  // ARMv7 polyfill
++#endif
+ 
+@@ -8420,2 +8422,3 @@
+ 
++#if 0  // Voice Pebble: unused; refers to Linux kernel code
+ /* AES */
+@@ -8667,2 +8670,3 @@
+ }
++#endif
+ 
+--- a/marian/src/3rd_party/CLI/StringTools.hpp
++++ b/marian/src/3rd_party/CLI/StringTools.hpp
+@@ -16,2 +16,3 @@
+ 
++#if 0  // Voice Pebble: copied from a Stack Overflow answer (CC BY-SA)
+ // Based on http://stackoverflow.com/questions/236129/split-a-string-in-c
+@@ -33,2 +34,16 @@
+ }
++#endif
++
++/// Split a string by a delimiter. An empty string gives one empty item; a trailing delimiter adds none.
++/// Written for Voice Pebble.
++inline std::vector<std::string> split(const std::string &s, char delim) {
++    std::vector<std::string> items;
++    size_t start = 0;
++    do {
++        const size_t stop = std::min(s.find(delim, start), s.size());
++        items.push_back(s.substr(start, stop - start));
++        start = stop + 1;
++    } while(start < s.size());
++    return items;
++}
+ 
+@@ -57,2 +72,3 @@
+ 
++#if 0  // Voice Pebble: copied from a Stack Overflow answer (CC BY-SA)
+ // Based roughly on http://stackoverflow.com/questions/25829143/c-trim-whitespace-from-a-string
+@@ -87,2 +103,18 @@
+ }
++#endif
++
++// The four trim functions below are written for Voice Pebble.
++/// Trim any character of `filter` from the left of a string
++inline std::string &ltrim(std::string &str, const std::string &filter) {
++    return str.erase(0, str.find_first_not_of(filter));
++}
++
++/// Trim any character of `filter` from the right of a string. No match gives npos, and npos + 1 is 0.
++inline std::string &rtrim(std::string &str, const std::string &filter) {
++    return str.erase(str.find_last_not_of(filter) + 1);
++}
++
++/// Trim whitespace from one side of a string
++inline std::string &ltrim(std::string &str) { return ltrim(str, " \t\n\v\f\r"); }
++inline std::string &rtrim(std::string &str) { return rtrim(str, " \t\n\v\f\r"); }
+ 
+--- a/marian/src/3rd_party/CLI/TypeTools.hpp
++++ b/marian/src/3rd_party/CLI/TypeTools.hpp
+@@ -35,2 +35,3 @@
+ namespace detail {
++#if 0  // Voice Pebble: based on a blog post, licence unknown
+ // Based generally on https://rmf.io/cxx11/almost-static-if
+@@ -41,2 +42,6 @@
+ constexpr enabler dummy = {};
++#endif
++// Default value for the enable_if_t<..., enabler> template parameters below.
++using enabler = int;
++constexpr enabler dummy = 0;
+ 
+--- a/marian/src/3rd_party/spdlog/details/format.h
++++ b/marian/src/3rd_party/spdlog/details/format.h
+@@ -3921,2 +3921,3 @@
+ 
++#if 0  // Voice Pebble: based on a Usenet post, licence unknown
+ // Returns the number of arguments.
+@@ -3933,2 +3934,11 @@
+   FMT_EXPAND(FMT_FOR_EACH_(FMT_NARG(__VA_ARGS__), f, __VA_ARGS__))
++#endif
++
++// Written for Voice Pebble. The arguments push the FMT_FOR_EACH<count> macro with the right count into
++// the last named place, so the count itself is never needed.
++#define FMT_ELEVENTH(a, b, c, d, e, f, g, h, i, j, macro, ...) macro
++#define FMT_FOR_EACH(f, ...) \
++  FMT_EXPAND(FMT_ELEVENTH(__VA_ARGS__, FMT_FOR_EACH10, FMT_FOR_EACH9, FMT_FOR_EACH8, \
++    FMT_FOR_EACH7, FMT_FOR_EACH6, FMT_FOR_EACH5, FMT_FOR_EACH4, FMT_FOR_EACH3, FMT_FOR_EACH2, \
++    FMT_FOR_EACH1, 0)(f, __VA_ARGS__))
+ 
+--- a/sentencepiece/third_party/protobuf-lite/int128.cc
++++ b/sentencepiece/third_party/protobuf-lite/int128.cc
+@@ -44,2 +44,3 @@
+ 
++#if 0  // Voice Pebble: division adapted from a Stack Overflow answer (CC BY-SA)
+ // Returns the 0-based position of the last set bit (i.e., most significant bit)
+@@ -123,2 +124,21 @@
+ }
++#endif
++
++// Written for Voice Pebble. Binary long division that takes one bit of the dividend per step.
++void uint128::DivModImpl(uint128 dividend, uint128 divisor,
++                         uint128* quotient_ret, uint128* remainder_ret) {
++  if (divisor == 0) GOOGLE_LOG(FATAL) << "uint128 division by zero";
++  uint128 quotient = 0, remainder = 0;
++  for (int bit = 127; bit >= 0; --bit) {
++    const bool carry = (Uint128High64(remainder) >> 63) != 0;
++    remainder <<= 1;
++    remainder |= (dividend >> bit) & 1;
++    if (carry || remainder >= divisor) {
++      remainder -= divisor;
++      quotient |= uint128(1) << bit;
++    }
++  }
++  *quotient_ret = quotient;
++  *remainder_ret = remainder;
++}
+ 
