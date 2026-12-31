@@ -17,7 +17,16 @@ From the project root with Python 3.11+:
     python3 -I bench/test_bench.py
     python3 -I mt/audio/verify.py
 
-For Android development use JDK 17, Gradle 8.11.1 and the Android SDK. See app/build.gradle.kts for SDK targets and live/ci.sh for the order of preparation, tests and packaging. This source snapshot includes the three launcher layers directly. It omits private runner configuration, signing material and prebuilt models. The reference CI script is deliberately gated, not a one-command build. No production signing setup is included.
+For Android development use JDK 17, Gradle 8.11.1 and the Android SDK. See app/build.gradle.kts for SDK targets and live/ci.sh for the order of preparation, tests and packaging. This source release includes the three launcher layers directly. It omits private runner configuration, signing material and prebuilt models. The reference CI script is deliberately gated, not a one-command build. No production signing setup is included.
 
-## Licensing
-This review snapshot does not grant a license to the project's original code or art yet. Third-party notices and terms remain applicable. See tinyasr/src/main/assets/tinyasr, bench/native/NOTICE.txt, mt/licenses, mt/notices and mt/audio. Review terms before redistribution.
+## License and third-party materials
+
+The project's original source code is available under the [MIT License](LICENSE). The MIT grant does not cover the Voice Pebble name or launcher artwork, third-party software, model weights, datasets, recordings or derived sample text.
+
+- [Audio credits and licenses](mt/audio/AUDIO-NOTICE.txt) and [per-sample provenance, edits and hashes](mt/audio/manifest.tsv) apply to the included development fixtures. Retain attribution and any applicable share-alike terms when redistributing them. The clips are test inputs, not personal notebook data.
+- [Recognizer notices](tinyasr/src/main/assets/tinyasr/NOTICE.txt), [native bridge notices](bench/native/NOTICE.txt), [translation notices](mt/notices) and [licenses](mt/licenses) document upstream terms. Patches to third-party projects remain subject to their applicable licenses.
+- Model weights and compiled Android packages are not distributed here. Check the upstream terms separately before packaging a build.
+
+## Reporting bugs
+
+Use synthetic examples. Include the build version, language direction and steps to reproduce. Do not post private recordings, transcripts, credentials, or unredacted device logs.
